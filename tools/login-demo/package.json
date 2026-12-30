@@ -1,0 +1,20 @@
+{
+  "name": "login-demo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "keycloak-js": "^26.2.5"
+  }
+}
