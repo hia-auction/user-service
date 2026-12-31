@@ -20,6 +20,9 @@ services:
     image: postgres:17
     container_name: hia-keycloak-postgres
 
+    ports:
+      - "127.0.0.1:5433:5432"
+
     environment:
       POSTGRES_DB: keycloak
       POSTGRES_USER: ${KEYCLOAK_DB_USERNAME}
@@ -58,6 +61,7 @@ services:
       KC_DB_USERNAME: ${KEYCLOAK_DB_USERNAME}
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
 
+      KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
       HIA_KC_HMAC_SECRET: ${HIA_KC_HMAC_SECRET}
       HIA_KC_AES_SECRET: ${HIA_KC_AES_SECRET}
 
