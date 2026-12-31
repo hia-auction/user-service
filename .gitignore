@@ -49,3 +49,7 @@ logs/
 ### OS ###
 .DS_Store
 Thumbs.db
+
+### Node.js / Vite ###
+node_modules/
+dist/
