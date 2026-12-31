@@ -16,23 +16,27 @@ loginButton.addEventListener("click", () => {
 
 const userInfo = document.querySelector("#user-info");
 if (authenticated) {
-  const response = await fetch("/api/users/me", {
-    headers: {
-      Authorization: `Bearer ${keycloak.token}`,
-    },
-  });
+  try {
+    const response = await fetch("/api/users/me", {
+      headers: {
+        Authorization: `Bearer ${keycloak.token}`,
+      },
+    });
 
-  console.log("내 정보 조회 상태:", response.status);
+    console.log("내 정보 조회 상태:", response.status);
 
-  if (response.ok) {
-    const { data } = await response.json();
+    if (response.ok) {
+      const { data } = await response.json();
 
-    userInfo.textContent = [
-      `회원 ID: ${data.id}`,
-      `이메일: ${data.email}`,
-      `닉네임: ${data.nickname}`,
-    ].join("\n");
-  } else {
-    userInfo.textContent = `내 정보 조회에 실패했습니다. (${response.status})`;
+      userInfo.textContent = [
+        `회원 ID: ${data.id}`,
+        `이메일: ${data.email}`,
+        `닉네임: ${data.nickname}`,
+      ].join("\n");
+    } else {
+      userInfo.textContent = `내 정보 조회에 실패했습니다. (${response.status})`;
+    }
+  } catch {
+    userInfo.textContent = "내 정보를 불러오지 못했습니다. 연결을 확인한 뒤 페이지를 새로고침해 주세요.";
   }
 }
